@@ -1,89 +1,159 @@
-# Tugas Praktikum – Form Pendaftaran Kursus Barista
+# Form Pendaftaran Kursus Barista
 
-## 1. Deskripsi Proyek
+Halaman pendaftaran kursus barista yang dibuat dengan HTML dan CSS. Form ini memakai validasi bawaan HTML5, beberapa jenis input, tiga jenis tombol, dan tampilan yang menyesuaikan layar kecil.
 
-Project ini merupakan tugas praktikum Pemrograman Web berupa pembuatan **Form Pendaftaran Kursus Barista** menggunakan HTML dan CSS. Form menyediakan input data peserta, pilihan jenis kelamin, pilihan sesi, level kelas, alasan mengikuti kursus, serta unggah bukti pembayaran.
+## Struktur Folder
 
-Project ini juga menerapkan validasi input HTML5 untuk membantu pengguna mengisi data sesuai ketentuan.
+```text
+pendaftaran-kursus/
+├── index.html
+├── style.css
+└── README.md
+```
 
-## 2. Tujuan Praktikum
+## Deskripsi
 
-- Memahami penggunaan elemen form pada HTML.
-- Menggunakan radio button, checkbox, select, textarea, dan input file.
-- Menerapkan tiga jenis button: submit, reset, dan button.
-- Menerapkan validasi input menggunakan atribut HTML5.
-- Menguji form dengan beberapa skenario input yang salah.
-- Memahami validasi yang tetap harus dilakukan pada sisi server.
+Pengguna mengisi data diri, memilih sesi dan level kelas, menuliskan alasan mengikuti kursus, lalu mengunggah bukti pembayaran. Pemeriksaan isian dilakukan langsung oleh browser sebelum form dikirim, ibarat satpam di pintu formulir kertas yang menolak data tidak sesuai sebelum sampai ke petugas.
 
-## 3. Fitur Form
+## Perubahan yang Dilakukan
 
-| Elemen | Fungsi |
-|---|---|
-| Nama lengkap | Mengisi nama peserta |
-| Email | Mengisi alamat email |
-| Nomor HP | Mengisi nomor telepon |
-| Radio button | Memilih jenis kelamin |
-| Checkbox | Memilih sesi kursus |
-| Select | Memilih level kelas |
-| Textarea | Menuliskan alasan mengikuti kursus |
-| Upload file | Mengunggah bukti pembayaran |
-| Tombol Daftar | Mengirim form (submit) |
-| Tombol Reset | Mengosongkan kembali isian form |
-| Tombol Batal | Tombol bertipe `button` |
+### 1. Validasi HTML5
 
-## 4. Aturan Validasi pada Source Code
+| Kolom | Atribut | Fungsi |
+|---|---|---|
+| Nama Lengkap | `required`, `minlength="3"`, `maxlength="50"`, `pattern="[A-Za-z ]+"` | Wajib diisi, 3-50 karakter, hanya huruf dan spasi |
+| Email | `type="email"`, `required` | Browser memeriksa format alamat email |
+| Nomor HP | `pattern="08[0-9]{8,11}"`, `placeholder`, `title` | Diawali 08 dan total 10-13 digit angka |
+| Jenis Kelamin | `type="radio"`, `required` | Wajib memilih satu, karena `name="gender"` sama |
+| Sesi | `type="checkbox"`, `name="sesi[]"` | Boleh memilih lebih dari satu |
+| Level Kelas | `select`, `required`, opsi pertama `value=""` | Opsi "-- Pilih Level --" ditolak karena bernilai kosong |
+| Alasan | `textarea`, `minlength="10"`, `maxlength="200"` | Panjang teks dibatasi 10-200 karakter |
+| Bukti Pembayaran | `type="file"`, `accept=".jpg,.jpeg,.png"`, `required` | Dialog file hanya menampilkan gambar JPG dan PNG |
 
-Validasi berikut ditemukan pada `Tugas/index.html`:
+Atribut `enctype="multipart/form-data"` pada tag `form` wajib ada agar file ikut terkirim.
 
-1. **Nama lengkap**
-   - Wajib diisi (`required`).
-   - Panjang 3–50 karakter (`minlength` dan `maxlength`).
-   - Hanya boleh berisi huruf dan spasi (`pattern="[A-Za-z ]+"`).
+### 2. Tiga Jenis Tombol
 
-2. **Email**
-   - Wajib diisi.
-   - Menggunakan tipe `email` agar browser memeriksa format dasar alamat email.
+| Tombol | Tipe | Perilaku bawaan |
+|---|---|---|
+| Daftar | `submit` | Memvalidasi lalu mengirim form |
+| Reset | `reset` | Mengosongkan seluruh isian |
+| Batal | `button` | Tidak melakukan apa-apa sampai diberi aksi |
 
-3. **Nomor HP**
-   - Wajib diisi.
-   - Harus diawali `08` dan diikuti 8–11 angka (`pattern="08[0-9]{8,11}"`).
+### 3. Tampilan dengan CSS
 
-4. **Jenis kelamin**
-   - Salah satu pilihan radio wajib dipilih (`required`).
+- `.box` memusatkan kartu form dengan `max-width: 500px` dan `margin: auto`.
+- `box-sizing: border-box` bersama `width: 100%` menjaga kolom tidak melebar keluar kartu.
+- `label` memakai `display: block` agar berada di atas kolomnya.
+- Border merah lewat `:invalid` menandai isian yang belum benar.
+- Warna tombol dibedakan dengan selector atribut `button[type="submit"]`, `button[type="reset"]`, dan `button[type="button"]`.
+- `@media (max-width: 480px)` mengurangi padding kartu dan membuat tombol selebar layar.
 
-5. **Sesi kursus**
-   - Disediakan pilihan menggunakan checkbox.
-   - Pada source code saat ini, pilihan sesi tidak diberi atribut `required`.
+## Masalah dan Solusi
 
-6. **Level kelas**
-   - Wajib memilih opsi pada elemen `select` (`required`).
+### Masalah 1: Kolom langsung merah saat halaman dibuka
 
-7. **Alasan mengikuti kursus**
-   - Wajib diisi.
-   - Panjang 10–200 karakter.
+**Penyebab:** `:invalid` aktif pada setiap kolom `required` yang masih kosong. Aturan `:placeholder-shown:invalid` hanya menolong kolom yang punya `placeholder`, yaitu Nomor HP. `select` dan `textarea` tidak tercakup.
 
-8. **Bukti pembayaran**
-   - Wajib mengunggah file.
-   - Atribut `accept` membatasi pilihan file pada browser ke `.jpg`, `.jpeg`, dan `.png`.
+**Solusi:** Gunakan `:user-invalid`, yang baru aktif setelah pengguna berinteraksi dengan kolom.
 
-> Catatan: atribut `accept` hanya membantu membatasi pilihan file pada antarmuka browser. Atribut ini bukan pemeriksaan keamanan file.
+```css
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: red;
+}
+```
 
-## 5. Skenario Pengujian (Test Case)
+### Masalah 2: Label tidak terhubung ke kolomnya
 
-Gunakan tabel berikut untuk mencatat hasil pengujian langsung di browser. Kolom hasil aktual sengaja disediakan untuk diisi berdasarkan hasil pengujian sebenarnya.
+**Penyebab:** `label` tidak memakai `for` dan input tidak punya `id`, sehingga mengklik teks label tidak memfokuskan kolom dan pembaca layar sulit membacakan form.
 
-| No. | Field | Input / Kondisi Salah | Hasil yang Diharapkan | Hasil Aktual |
-|---:|---|---|---|---|
-| 1 | Nama lengkap | Kosong | Form ditolak karena field wajib diisi | Isi setelah pengujian |
-| 2 | Nama lengkap | Kurang dari 3 karakter | Form ditolak karena tidak memenuhi panjang minimum | Isi setelah pengujian |
-| 3 | Nama lengkap | Mengandung angka atau simbol | Form ditolak karena tidak sesuai pola | Isi setelah pengujian |
-| 4 | Email | Format email tidak valid | Form ditolak oleh validasi tipe email browser | Isi setelah pengujian |
-| 5 | Nomor HP | Tidak diawali `08` | Form ditolak karena tidak sesuai pola | Isi setelah pengujian |
-| 6 | Nomor HP | Mengandung huruf atau jumlah digit tidak sesuai | Form ditolak karena tidak sesuai pola | Isi setelah pengujian |
-| 7 | Jenis kelamin | Tidak memilih opsi | Form ditolak karena pilihan wajib diisi | Isi setelah pengujian |
-| 8 | Level kelas | Tidak memilih opsi yang valid | Form ditolak jika nilai awal select merupakan placeholder kosong | Isi setelah pengujian |
-| 9 | Alasan kursus | Kurang dari 10 karakter | Form ditolak karena tidak memenuhi panjang minimum | Isi setelah pengujian |
-| 10 | Bukti pembayaran | Tidak mengunggah file | Form ditolak karena file wajib diunggah | Isi setelah pengujian |
+**Solusi:** Hubungkan keduanya, dan kelompokkan radio serta checkbox dengan `fieldset` dan `legend`.
+
+```html
+<label for="nama">Nama Lengkap</label>
+<input type="text" id="nama" name="nama" required>
+```
+
+### Masalah 3: Teks pilihan radio dan checkbox tidak bisa diklik
+
+**Penyebab:** Teks "Laki-laki", "Perempuan", dan nama sesi hanya teks biasa di samping input.
+
+**Solusi:** Bungkus input dan teksnya dengan `label`.
+
+```html
+<label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+```
+
+### Masalah 4: Checkbox sesi bisa dikosongkan
+
+**Penyebab:** HTML tidak punya cara bawaan untuk mewajibkan minimal satu checkbox dalam satu grup.
+
+**Solusi:** Periksa dengan JavaScript sebelum form dikirim, lalu tampilkan pesan dengan `setCustomValidity()`.
+
+### Masalah 5: Tombol Batal tidak berfungsi
+
+**Penyebab:** `type="button"` memang tidak punya aksi bawaan.
+
+**Solusi:** Beri perilaku lewat JavaScript, misalnya kembali ke halaman lain atau memanggil `form.reset()` dengan konfirmasi.
+
+```html
+<button type="button" onclick="window.location.href='index.html'">Batal</button>
+```
+
+### Masalah 6: File unggahan tidak dibatasi dengan benar
+
+**Penyebab:** `accept` hanya menyaring pada dialog pilih file dan mudah dilewati. Ukuran file juga tidak dibatasi.
+
+**Solusi:** Periksa `file.type` dan `file.size` dengan JavaScript. Validasi ulang di server tetap wajib.
+
+### Masalah 7: Pola nama terlalu ketat
+
+**Penyebab:** `[A-Za-z ]+` menolak nama seperti "D'Angelo" atau "Siti Nur-Aini".
+
+**Solusi:** Longgarkan polanya dan sesuaikan teks `title`.
+
+```html
+pattern="[A-Za-z' .\-]+"
+```
+
+### Masalah 8: Keyboard ponsel tidak berupa tombol angka
+
+**Penyebab:** Nomor HP memakai `type="text"`.
+
+**Solusi:** Gunakan `type="tel"` dengan `inputmode="numeric"`, lalu tambahkan `input[type="tel"]` ke selector CSS agar gayanya tetap berlaku.
+
+### Masalah 9: Data belum dikirim ke mana pun
+
+**Penyebab:** `action="#"` belum mengarah ke pemroses data. Nama `sesi[]` adalah konvensi PHP.
+
+**Solusi:** Isi `action` dengan alamat pemroses, dan pastikan sisi server membaca nama `sesi[]` sesuai bahasa yang dipakai.
+
+### Masalah 10: Tombol tidak memberi umpan balik
+
+**Penyebab:** CSS belum mengatur `:hover` dan `:focus`.
+
+**Solusi:**
+
+```css
+button:hover { opacity: 0.85; }
+button:focus-visible { outline: 2px solid #4b2e1e; }
+```
+
+## Cara Menjalankan
+
+1. Simpan `index.html` dan `style.css` dalam satu folder.
+2. Buka `index.html` di browser.
+3. Untuk menguji tampilan mobile, buka Developer Tools lalu aktifkan device toolbar.
+
+## Catatan
+
+Validasi HTML5 hanya perlindungan di sisi pengguna dan bisa dilewati lewat Developer Tools. Jika form dipakai sungguhan, data wajib diperiksa ulang di server.
+
+## Kesimpulan
+
+Dari praktikum ini saya memahami penggunaan atribut validasi HTML5, perbedaan tipe input, tiga jenis tombol, serta penataan form dengan CSS yang responsif. Saya juga memahami keterbatasan validasi sisi pengguna dan perlunya JavaScript serta validasi server untuk kasus yang tidak bisa ditangani HTML saja.
 
 ## 6. Bukti Screenshot
 
@@ -94,58 +164,3 @@ Bukti tampilan dan pengujian tersedia di folder `image/`:
 - ![Hasil Mobile Kosong](image/mobile-kosong.png) – Tampilan form kosong pada perangkat mobile.
 - ![Hasil Mobile Salah](image/mobile-inputsalah.png) – Tampilan form dengan input salah pada perangkat mobile.
 
-## 7. Struktur Folder
-
-```text
-Pertemuan8/
-├── image/
-│   ├── dekstop-kosong.png
-│   ├── desktop-inputsalah.png
-│   ├── mobile-inputsalah.png
-│   └── mobile-kosong.png
-├── Quis/
-│   ├── index.html
-│   └── style.css
-├── Tugas/
-│   ├── index.html
-│   └── style.css
-└── README.md
-```
-
-Keterangan:
-- `image/` berisi screenshot.
-- `Quis/` berisi source code latihan kuis.
-- `Tugas/` berisi source code utama form pendaftaran kursus barista.
-- `index.html` berisi struktur halaman dan form.
-- `style.css` mengatur tampilan halaman.
-
-## 8. Cara Menjalankan Project
-
-1. Ekstrak file `Pertemuan8.zip`.
-2. Buka folder `Pertemuan8/Tugas`.
-3. Jalankan file `index.html` menggunakan browser (Google Chrome, Microsoft Edge, atau Mozilla Firefox).
-4. Isi form dan coba beberapa skenario input salah.
-5. Periksa pesan validasi yang ditampilkan browser.
-6. Uji tombol Reset untuk mengosongkan isian form.
-
-## 9. Validasi yang Tetap Wajib Dilakukan di Server
-
-Validasi HTML5 berjalan di sisi client (browser) dan dapat dilewati, misalnya dengan menonaktifkan JavaScript, mengubah request, atau mengirim data langsung ke server. Karena itu, server tetap harus memvalidasi ulang data yang diterima.
-
-Validasi server-side yang diperlukan antara lain:
-
-- Memastikan semua field wajib benar-benar terisi.
-- Memeriksa kembali format, panjang, dan karakter nama, email, serta nomor HP.
-- Memastikan nilai jenis kelamin, sesi, dan level termasuk pilihan yang diizinkan.
-- Memeriksa panjang alasan mengikuti kursus.
-- Memvalidasi unggahan berdasarkan isi/MIME file, ekstensi, dan ukuran; jangan hanya mengandalkan nama file atau atribut `accept`.
-- Mengganti nama file di server, menyimpan di lokasi yang aman, dan mencegah file berbahaya dieksekusi.
-- Memproses data pendaftaran dan pembayaran secara aman.
-
-**Kesimpulan:** validasi client-side membantu pengguna memperbaiki kesalahan sebelum mengirim form, sedangkan validasi server-side wajib menjaga keamanan dan keakuratan data yang diterima aplikasi.
-
-## 10. Kesimpulan Praktikum
-
-Melalui praktikum ini, mahasiswa mempraktikkan penggunaan berbagai elemen form HTML, pengaturan tampilan dengan CSS, dan validasi input menggunakan atribut HTML5 seperti `required`, `minlength`, `maxlength`, `pattern`, serta `accept`.
-
-Praktikum ini juga menunjukkan bahwa validasi pada browser tidak cukup untuk melindungi aplikasi. Data tetap harus diperiksa kembali di server sebelum disimpan atau diproses.
