@@ -46,7 +46,3 @@ arunika_studio/
 ## Penjelasan Responsive Design
 
 Pada layar desktop, `.service-grid` menggunakan tiga kolom dengan CSS Grid. Ketika lebar layar kurang dari 768px, media query mengubahnya menjadi `grid-template-columns: 1fr`, sehingga setiap card tampil dalam satu kolom.
-
-## Catatan
-
-Alamat email pada tombol kontak (`hello@arunikastudio.com`) merupakan contoh dan dapat diganti sesuai kebutuhan.
