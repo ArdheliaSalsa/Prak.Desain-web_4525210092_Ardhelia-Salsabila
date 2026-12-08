@@ -86,6 +86,15 @@ Berikut adalah screenshot kode setelah dilakukan perubahan.
 <img width="1870" height="1001" alt="image" src="https://github.com/user-attachments/assets/1780dcca-e9ed-4b7d-8106-2749aff41b61" />
 <img width="1882" height="1036" alt="image" src="https://github.com/user-attachments/assets/ed306b3b-1ef4-4c7f-8d8b-bc7f74f76d09" />
 
+### Running Mobile index.html
+<img width="952" height="1007" alt="image" src="https://github.com/user-attachments/assets/2439a16c-44ea-4324-9335-5009195b49cf" />
+<img width="942" height="1001" alt="image" src="https://github.com/user-attachments/assets/029a0d75-3d9f-4cd0-b920-9b2f1e5d8d05" />
+
+### Running Mobile index2.html
+<img width="935" height="1010" alt="image" src="https://github.com/user-attachments/assets/9b4f7937-e50a-4981-afb5-f1b9c8c96798" />
+<img width="947" height="1001" alt="image" src="https://github.com/user-attachments/assets/9fc0ab8b-1305-457a-8ff2-815d2617a67d" />
+
+
 
 ## 7. Masalah dan Solusi
 
