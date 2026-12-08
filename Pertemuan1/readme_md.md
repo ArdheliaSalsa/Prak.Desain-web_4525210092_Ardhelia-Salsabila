@@ -36,6 +36,9 @@ Halaman web ini mengimplementasikan beberapa elemen dasar HTML5:
 2. Simpan file tersebut dengan nama **`index.html`**.
 3. Klik dua kali pada file `index.html` atau buka menggunakan peramban web (*web browser*) seperti Google Chrome, Mozilla Firefox, atau Microsoft Edge.
 
+## Screenshoot HTML
+<img width="1461" height="665" alt="image" src="https://github.com/user-attachments/assets/6a9ef2c0-067a-4750-ab1a-748d024cbd8f" />
+
 
 ## Screenshot Run Program
 <img width="548" height="598" alt="Screenshot 2026-10-27 122130" src="https://github.com/user-attachments/assets/23df4b63-4d60-43d2-b157-94f2cbc61103" />
