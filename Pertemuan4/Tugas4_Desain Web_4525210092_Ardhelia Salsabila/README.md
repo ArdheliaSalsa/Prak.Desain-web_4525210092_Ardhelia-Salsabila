@@ -42,7 +42,10 @@ arunika_studio/
 <img width="1911" height="1021" alt="Screenshot 2026-10-12 132347" src="https://github.com/user-attachments/assets/e66358a7-dbe9-46fd-ae5e-da74acdfec68" />
 <img width="1916" height="1023" alt="Screenshot 2026-10-12 132400" src="https://github.com/user-attachments/assets/e3e58bb6-da19-4d64-8ca5-3829714e8b7c" />
 
+### Output Mobile
+<img width="952" height="1005" alt="image" src="https://github.com/user-attachments/assets/52eedd9f-2568-4df5-a55b-a19697376822" />
+<img width="945" height="1011" alt="image" src="https://github.com/user-attachments/assets/4c78341f-6a6d-49d4-b023-dd13ff23de5e" />
 
-## Penjelasan Responsive Design
 
-Pada layar desktop, `.service-grid` menggunakan tiga kolom dengan CSS Grid. Ketika lebar layar kurang dari 768px, media query mengubahnya menjadi `grid-template-columns: 1fr`, sehingga setiap card tampil dalam satu kolom.
+## Ringkasan
+Pertemuan 4 adalah landing page Arunika Studio, studio kreatif, yang terdiri dari index.html, style.css, dan README.md. Struktur halaman memakai elemen semantik: header berisi logo dan navigasi, main dengan section hero, layanan, dan kontak, lalu footer. Seperti denah rumah yang punya ruang tamu, dapur, dan kamar, tiap bagian punya tempat yang jelas. Bagian layanan menampilkan tiga kartu: Desain Kreatif, Fotografi, dan Solusi Digital. CSS terpisah dari HTML dan menerapkan box-sizing: border-box agar padding dan border tidak menambah lebar elemen. Class reusable seperti .container, .button, dan .section menghindari penulisan ulang. Tata letak memakai Flexbox untuk navigasi dan footer, serta CSS Grid tiga kolom untuk kartu. Lebar kontainer memakai min(1100px, 90%), sedangkan ukuran judul memakai clamp() agar menyesuaikan layar. Untuk responsive design, media query pada lebar di bawah 768px mengubah grid menjadi satu kolom, menumpuk navigasi, dan mengurangi padding. Warna bertema pink-ungu, dilengkapi efek hover pada tombol dan tautan serta scroll-behavior smooth untuk perpindahan antarbagian yang halus.
