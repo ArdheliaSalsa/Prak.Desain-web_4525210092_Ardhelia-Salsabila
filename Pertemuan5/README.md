@@ -9,3 +9,6 @@ Kami memilih tema toko online dan membuat wireframe berbasis HTML dan CSS dengan
 
 ## Screenshots Dekstop
 <img width="1366" height="2849" alt="desktop" src="https://github.com/user-attachments/assets/b4fede03-4eb8-413f-a9b1-c97db6b5f7d6" />
+
+## Ringkasan
+Pertemuan 5 membuat wireframe toko online TokoKita dengan HTML dan CSS bergaya abu-abu tanpa warna merek, supaya klien fokus pada susunan konten. Ibarat denah ruangan sebelum interior dipasang, wireframe ini menunjukkan letak setiap area. Ada 14 area bernomor lewat badge: top bar, header, pencarian, menu akun, navigasi, sidebar kategori, hero banner, kategori pilihan, produk unggulan, banner flash sale, keunggulan toko, newsletter, footer, dan bottom navigation. Tata letak memakai CSS Grid dan Flexbox sehingga tiap bagian berupa blok terpisah yang mudah dipindah atau ditukar tanpa merusak bagian lain. Sebuah tabel anotasi menjelaskan fungsi serta perilaku tiap area di mobile. Responsifnya bertingkat lewat media query 900px dan 600px: grid produk berubah dari 4 ke 2 kolom, sidebar menjadi deretan tombol, menu utama dilipat ke tombol hamburger dengan trik checkbox tanpa JavaScript, dan bottom navigation muncul agar mudah dijangkau ibu jari. Perubahan struktur dapat disepakati sebelum desain high fidelity, sehingga biaya revisi rendah. Hasil uji didokumentasikan lewat screenshot desktop dan mobile.
