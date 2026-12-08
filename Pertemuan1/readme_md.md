@@ -44,6 +44,8 @@ Halaman web ini mengimplementasikan beberapa elemen dasar HTML5:
 <img width="548" height="598" alt="Screenshot 2026-10-27 122130" src="https://github.com/user-attachments/assets/23df4b63-4d60-43d2-b157-94f2cbc61103" />
 
 
+## Ringkasan
+alaman profil mahasiswa yang dibuat dengan HTML dasar tanpa CSS. Seperti kerangka rumah sebelum dicat, halaman ini hanya menyusun isi dan strukturnya. Dokumen diawali deklarasi DOCTYPE html, atribut lang="id", meta charset UTF-8, serta meta viewport agar kompatibel dengan layar perangkat. Isinya memakai tag heading h1 sampai h3 untuk tingkatan judul: nama halaman, nama mahasiswa, dan subjudul "Informasi Singkat". Tag p dipakai untuk paragraf, sedangkan br menyisipkan baris baru pada data program studi, semester, dan kota. Pemformatan teks memakai strong (tebal penting), em (miring penekanan), b, dan u (garis bawah). Bagian "Karakter Khusus" memperlihatkan entitas HTML: < dan > menampilkan tanda kurung siku sebagai teks biasa agar tidak dibaca sebagai tag, sedangkan © menampilkan simbol hak cipta. Program ini bertujuan memperkenalkan struktur dokumen HTML, elemen teks, dan karakter khusus sebagai fondasi pembuatan web. Tampilannya masih polos karena belum ada pengaturan warna maupun tata letak, sehingga fokus pembelajaran sepenuhnya pada makna tiap tag.
 ## 📜 Lisensi & Hak Cipta
 
 Hak Cipta &copy; 2026 Fakultas Teknik Universitas Pancasila.
