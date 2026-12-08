@@ -78,6 +78,15 @@ Berikut adalah screenshot kode setelah dilakukan perubahan.
 
 ![Sesudah 2](sesudah2.png)
 
+### Running index.html
+<img width="1878" height="1025" alt="image" src="https://github.com/user-attachments/assets/3e32ed6b-9a45-4925-8d62-7ede52a1840b" />
+<img width="1912" height="1065" alt="image" src="https://github.com/user-attachments/assets/779c1d99-dd42-4457-9b95-c6e233a62d26" />
+
+### Running index2.html
+<img width="1870" height="1001" alt="image" src="https://github.com/user-attachments/assets/1780dcca-e9ed-4b7d-8106-2749aff41b61" />
+<img width="1882" height="1036" alt="image" src="https://github.com/user-attachments/assets/ed306b3b-1ef4-4c7f-8d8b-bc7f74f76d09" />
+
+
 ## 7. Masalah dan Solusi
 
 **Masalah:**
